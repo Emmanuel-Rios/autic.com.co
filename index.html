@@ -1,166 +1,203 @@
 <!DOCTYPE html>
 <html lang="es">
-
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Autic - Automatización Inteligente</title>
-  <link rel="icon" type="image/svg+xml" href="img/logo%20sin%20fondo.svg" />
-  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-  <style>
-    .carousel-container {
-      overflow: hidden;
-      position: relative;
-    }
-
-    .carousel-track {
-      display: flex;
-      transition: transform 0.5s ease-in-out;
-    }
-  </style>
-</head>
-
-<body class="bg-gray-50 text-gray-800">
-
-    <div class="bg-white">
-        <header class="absolute inset-x-0 top-0 z-50">
-            <nav aria-label="Global" class="flex items-center justify-between p-6 lg:px-8">
-            <div class="flex lg:flex-1 justify-center items-center">
-                <a href="#" class="-m-1.5 p-1.5 flex items-center space-x-3">
-                    <span class="sr-only">Your Company</span>
-                    <img src="img\logo sin fondo.svg" alt="" class="h-12 w-auto" />
-                    <span class="text-xl font-bold">Autic Automation</span>
-                </a>
-            </div>
-            <div class="flex lg:hidden">
-                <button type="button" command="show-modal" commandfor="mobile-menu" class="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-gray-700">
-                <span class="sr-only">Open main menu</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" data-slot="icon" aria-hidden="true" class="size-6">
-                    <path d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-                </button>
-            </div>
-            <div class="hidden lg:flex lg:gap-x-12">
-                <a href="#" class="text-sm/6 font-semibold text-gray-900">Sevicios</a>
-                <a href="#" class="text-sm/6 font-semibold text-gray-900">Beneficios</a>
-                <a href="#" class="text-sm/6 font-semibold text-gray-900">Nosotros</a>
-                <a href="#" class="text-sm/6 font-semibold text-gray-900">Contáctenos</a>
-            </div>
-            <div class="hidden lg:flex lg:flex-1 lg:justify-end">
-                <a href="#" class="text-sm/6 font-semibold text-gray-900"><span aria-hidden="true">&rarr;</span></a>
-            </div>
-            </nav>
-            <el-dialog>
-            <dialog id="mobile-menu" class="backdrop:bg-transparent lg:hidden">
-                <div tabindex="0" class="fixed inset-0 focus:outline-none">
-                <el-dialog-panel class="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-white p-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10">
-                    <div class="flex items-center justify-between">
-                    <a href="#" class="-m-1.5 p-1.5">
-                        <span class="sr-only">Your Company</span>
-                        <img src="img\logo sin fondo.svg" alt="" class="h-8 w-auto" />
-                    </a>
-                    <button type="button" command="close" commandfor="mobile-menu" class="-m-2.5 rounded-md p-2.5 text-gray-700">
-                        <span class="sr-only">Close menu</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" data-slot="icon" aria-hidden="true" class="size-6">
-                        <path d="M6 18 18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" />
-                        </svg>
-                    </button>
-                    </div>
-                    <div class="mt-6 flow-root">
-                    <div class="-my-6 divide-y divide-gray-500/10">
-                        <div class="space-y-2 py-6">
-                        <a href="#" class="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-gray-900 hover:bg-gray-50">Product</a>
-                        <a href="#" class="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-gray-900 hover:bg-gray-50">Features</a>
-                        <a href="#" class="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-gray-900 hover:bg-gray-50">Marketplace</a>
-                        <a href="#" class="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-gray-900 hover:bg-gray-50">Company</a>
-                        </div>
-                        <div class="py-6">
-                        <a href="#" class="-mx-3 block rounded-lg px-3 py-2.5 text-base/7 font-semibold text-gray-900 hover:bg-gray-50">Log in</a>
-                        </div>
-                    </div>
-                    </div>
-                </el-dialog-panel>
-                </div>
-            </dialog>
-            </el-dialog>
-        </header>
-
-        <div class="relative isolate px-6 pt-14 lg:px-8">
-            <div aria-hidden="true" class="absolute inset-x-0 -top-40 -z-10 transform-gpu overflow-hidden blur-3xl sm:-top-80">
-            <div style="clip-path: polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)" class="relative left-[calc(50%-11rem)] aspect-1155/678 w-144.5 -translate-x-1/2 rotate-30 bg-linear-to-tr from-[#ff80b5] to-[#9089fc] opacity-30 sm:left-[calc(50%-30rem)] sm:w-288.75"></div>
-            </div>
-            <div class="mx-auto max-w-2xl py-32 sm:py-48 lg:py-56">
-            <!-- <div class="hidden sm:mb-8 sm:flex sm:justify-center">
-                <div class="relative rounded-full px-3 py-1 text-sm/6 text-gray-600 ring-1 ring-gray-900/10 hover:ring-gray-900/20">
-                Announcing our next round of funding. <a href="#" class="font-semibold text-indigo-600"><span aria-hidden="true" class="absolute inset-0"></span>Read more <span aria-hidden="true">&rarr;</span></a>
-                </div>
-            </div> -->
-            <div class="text-center">
-                <h1 class="text-5xl font-semibold tracking-tight text-balance text-gray-900 sm:text-7xl">Automatización Inteligente</h1>
-                <p class="mt-8 text-lg font-medium text-pretty text-gray-500 sm:text-xl/8">En Autic transformamos procesos manuales en flujos automáticos eficientes. Creamos bots inteligentes, integraciones personalizadas y soluciones tecnológicas que ahorran tiempo, reducen errores y aumentan la productividad. Automatiza con propósito, automatiza con Autic.</p>
-                <div class="mt-10 flex items-center justify-center gap-x-6">
-                <a href="#" class="rounded-md px-3.5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2" style="background-color: #1e2869;">¡ Inicia ahora !</a>
-                <a href="#" class="text-sm/6 font-semibold text-gray-900">Leer mas <span aria-hidden="true">→</span></a>
-                </div>
-            </div>
-            </div>
-            <div aria-hidden="true" class="absolute inset-x-0 top-[calc(100%-13rem)] -z-10 transform-gpu overflow-hidden blur-3xl sm:top-[calc(100%-30rem)]">
-            <div style="clip-path: polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)" class="relative left-[calc(50%+3rem)] aspect-1155/678 w-144.5 -translate-x-1/2 bg-linear-to-tr from-[#ff80b5] to-[#9089fc] opacity-30 sm:left-[calc(50%+36rem)] sm:w-288.75"></div>
-            </div>
-        </div>
-
-        <!-- Servicios -->
-    <section class="relative py-16">
-      <div class="absolute top-0 left-0 w-full -translate-y-full pointer-events-none" aria-hidden="true">
-        <svg viewBox="0 0 1440 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-24">
-          <path fill="#1e2869" fill-opacity="1" d="M0,80 C480,160 960,0 1440,80 L1440,0 L0,0 Z"></path>
-        </svg>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Autic - Automatización Inteligente</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+      .fade-in {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+      }
+      .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      
+    </style>
+  </head>
+  <body class="bg-white text-gray-800">
+    <!-- NAVBAR -->
+    <header class="bg-white shadow-md sticky top-0 z-50 fade-in">
+      <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+        <div class="text-2xl font-bold">AUTIC</div>
+        <nav class="space-x-6 hidden md:flex">
+          <a href="#inicio" class="hover:text-blue-600">Inicio</a>
+          <a href="#servicios" class="hover:text-blue-600">Servicios</a>
+          <a href="#proyectos" class="hover:text-blue-600">Proyectos</a>
+          <a href="#resultados" class="hover:text-blue-600">Resultados</a>
+          <a href="#contacto" class="hover:text-blue-600">Contacto</a>
+        </nav>
       </div>
-      <!-- Fondo gradiente -->
-      <div class="absolute inset-0 z-0" style="background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);"></div>
-      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="text-3xl font-bold text-center mb-12" style="color:#1e2869;">Nuestros Servicios</h2>
-        <div class="grid gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-          <!-- Card 1 -->
-          <div class="bg-white rounded-lg shadow-md p-8 flex flex-col items-center text-center transform transition duration-300 hover:-translate-y-2 hover:scale-105 hover:shadow-2xl">
-            <div class="mb-4">
-              <svg class="w-12 h-12 mx-auto" fill="none" stroke="#1e2869" stroke-width="2" viewBox="0 0 24 24">
-                <path d="M12 4v16m8-8H4" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <h3 class="text-xl font-semibold mb-2" style="color:#1e2869;">Automatización de Procesos</h3>
-            <p class="text-gray-600">Digitalizamos y automatizamos tareas repetitivas para que tu equipo se enfoque en lo importante.</p>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="inicio" class="bg-gradient-to-r from-blue-50 to-blue-100 py-24 fade-in">
+      <div class="max-w-7xl mx-auto px-4 text-center">
+        <h1 class="text-5xl md:text-6xl font-bold mb-6">Automatización Inteligente</h1>
+        <p class="text-lg md:text-xl text-gray-600 mb-8">Lleva tu negocio al siguiente nivel con soluciones automatizadas diseñadas para optimizar tus procesos.</p>
+        <a href="#contacto" class="bg-blue-600 text-white py-3 px-6 rounded-lg text-lg hover:bg-blue-700 transition">Contáctanos</a>
+      </div>
+    </section>
+
+    <!-- CURVED SEPARATOR -->
+    <div class="relative">
+      <svg class="absolute -top-1 w-full" viewBox="0 0 1440 100" preserveAspectRatio="none">
+        <path fill="#f8fafc" d="M0,0 C480,100 960,0 1440,100 L1440,0 L0,0 Z"></path>
+      </svg>
+    </div>
+
+    <!-- SERVICIOS -->
+    <section id="servicios" class="bg-gray-100 py-20 fade-in">
+      <div class="max-w-7xl mx-auto px-4">
+        <h2 class="text-4xl font-bold text-center mb-12">Nuestros Servicios</h2>
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="bg-white p-6 rounded-xl shadow-md text-center transform transition duration-300 hover:scale-105">
+            <i class="ph ph-robot text-5xl text-blue-600"></i>
+            <h3 class="text-2xl font-semibold mt-4 mb-2">Bots Automatizados</h3>
+            <p class="text-gray-600">Desarrollamos bots personalizados para WhatsApp, Instagram, Telegram y más.</p>
           </div>
-          <!-- Card 2 -->
-          <div class="bg-white rounded-lg shadow-md p-8 flex flex-col items-center text-center transform transition duration-300 hover:-translate-y-2 hover:scale-105 hover:shadow-2xl">
-            <div class="mb-4">
-              <svg class="w-12 h-12 mx-auto" fill="none" stroke="#1e2869" stroke-width="2" viewBox="0 0 24 24">
-                <path d="M9 17v-2a4 4 0 0 1 8 0v2M5 10V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="12" cy="14" r="4" />
-              </svg>
-            </div>
-            <h3 class="text-xl font-semibold mb-2" style="color:#1e2869;">Integraciones Personalizadas</h3>
-            <p class="text-gray-600">Conectamos tus sistemas y aplicaciones para lograr un flujo de información eficiente y seguro.</p>
+          <div class="bg-white p-6 rounded-xl shadow-md text-center transform transition duration-300 hover:scale-105">
+            <i class="ph ph-cpu text-5xl text-blue-600"></i>
+            <h3 class="text-2xl font-semibold mt-4 mb-2">Automatización de Procesos</h3>
+            <p class="text-gray-600">Optimizamos tareas repetitivas y mejoramos la eficiencia operativa.</p>
           </div>
-          <!-- Card 3 -->
-          <div class="bg-white rounded-lg shadow-md p-8 flex flex-col items-center text-center transform transition duration-300 hover:-translate-y-2 hover:scale-105 hover:shadow-2xl">
-            <div class="mb-4">
-              <svg class="w-12 h-12 mx-auto" fill="none" stroke="#1e2869" stroke-width="2" viewBox="0 0 24 24">
-                <path d="M13 16h-1v-4h-1m4 4h1a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-1m-4 0H7a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h1" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <h3 class="text-xl font-semibold mb-2" style="color:#1e2869;">Bots Inteligentes</h3>
-            <p class="text-gray-600">Desarrollamos bots que interactúan con tus sistemas y clientes, mejorando la productividad y atención.</p>
+          <div class="bg-white p-6 rounded-xl shadow-md text-center transform transition duration-300 hover:scale-105">
+            <i class="ph ph-chart-bar text-5xl text-blue-600"></i>
+            <h3 class="text-2xl font-semibold mt-4 mb-2">Análisis de Datos</h3>
+            <p class="text-gray-600">Transformamos datos en información útil para tomar mejores decisiones.</p>
           </div>
         </div>
       </div>
     </section>
-    <!-- ...existing code... -->
+
+    <!-- CURVED SEPARATOR -->
+    <div class="relative">
+      <svg class="absolute -top-1 w-full" viewBox="0 0 1440 100" preserveAspectRatio="none">
+        <path fill="#fff" d="M0,0 C480,100 960,0 1440,100 L1440,0 L0,0 Z"></path>
+      </svg>
     </div>
 
+    <!-- RESULTADOS -->
+    <section id="resultados" class="bg-white py-20 fade-in">
+      <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="text-4xl font-bold mb-4">Resultados que generan impacto</h2>
+          <p class="text-gray-600 text-lg">Nuestros clientes han logrado ahorrar tiempo, mejorar su eficiencia y aumentar su rentabilidad gracias a nuestras soluciones.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div class="bg-blue-50 p-6 rounded-xl shadow-md text-center">
+            <i class="ph ph-users text-4xl text-blue-600"></i>
+            <h3 class="text-3xl font-bold mt-2 count" data-count="100">0</h3>
+            <p class="text-gray-600">Clientes felices</p>
+          </div>
+          <div class="bg-blue-50 p-6 rounded-xl shadow-md text-center">
+            <i class="ph ph-clock text-4xl text-blue-600"></i>
+            <h3 class="text-3xl font-bold mt-2 count" data-count="1000">0</h3>
+            <p class="text-gray-600">Horas ahorradas</p>
+          </div>
+          <div class="bg-blue-50 p-6 rounded-xl shadow-md text-center">
+            <i class="ph ph-trend-up text-4xl text-blue-600"></i>
+            <h3 class="text-3xl font-bold mt-2 count" data-count="200">0</h3>
+            <p class="text-gray-600">Productividad</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-  <!-- Servicios -->
- 
-</body>
+    <!-- Beneficios -->
+  <section class="py-20 px-6 bg-gray-50 " id="beneficios">
+    <div class="max-w-5xl mx-auto text-center">
+      <h2 class="text-4xl font-bold mb-8">¿Por qué elegir Autic?</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="p-6 bg-white  rounded-2xl shadow" data-animate>
+          <i data-lucide="rocket" class="w-10 h-10 mx-auto text-blue-600"></i>
+          <h3 class="text-xl font-semibold mt-4">Agilidad</h3>
+          <p class="mt-2">Creamos automatizaciones rápidas, eficientes y fáciles de integrar.</p>
+        </div>
+        <div class="p-6 bg-white rounded-2xl shadow" data-animate>
+          <i data-lucide="shield-check" class="w-10 h-10 mx-auto text-blue-600"></i>
+          <h3 class="text-xl font-semibold mt-4">Seguridad</h3>
+          <p class="mt-2">Protegemos tus datos y garantizamos procesos seguros.</p>
+        </div>
+        <div class="p-6 bg-white  rounded-2xl shadow" data-animate>
+          <i data-lucide="settings" class="w-10 h-10 mx-auto text-blue-600"></i>
+          <h3 class="text-xl font-semibold mt-4">Personalización</h3>
+          <p class="mt-2">Soluciones hechas a tu medida según tus necesidades reales.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
+    <!-- CURVED SEPARATOR -->
+    <div class="relative">
+      <svg class="absolute -top-1 w-full" viewBox="0 0 1440 100" preserveAspectRatio="none">
+        <path fill="#f8fafc" d="M0,0 C480,100 960,0 1440,100 L1440,0 L0,0 Z"></path>
+      </svg>
+    </div>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="bg-gray-100 py-20 fade-in">
+      <div class="max-w-2xl mx-auto px-4 text-center">
+        <h2 class="text-4xl font-bold mb-6">¿Listo para automatizar?</h2>
+        <p class="text-lg text-gray-600 mb-8">Contáctanos y comencemos a transformar tu negocio con tecnología.</p>
+        <a href="mailto:contacto@autic.com" class="bg-blue-600 text-white py-3 px-6 rounded-lg text-lg hover:bg-blue-700 transition">Escríbenos</a>
+      </div>
+    </section>
+
+    <script>
+       lucide.createIcons();
+      // IntersectionObserver para fade-in
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+      // Contador animado
+      const counters = document.querySelectorAll('.count');
+      const speed = 20;
+
+      const animateCounters = () => {
+        counters.forEach(counter => {
+          const updateCount = () => {
+            const target = +counter.getAttribute('data-count');
+            const count = +counter.innerText;
+            const inc = Math.ceil(target / speed);
+
+            if (count < target) {
+              counter.innerText = count + inc;
+              setTimeout(updateCount, 30);
+            } else {
+              counter.innerText = (target >= 100 ? '+' : '') + target + (counter.dataset.count == 1000 ? 'h' : counter.dataset.count == 200 ? '%' : '');
+            }
+          };
+          updateCount();
+        });
+      };
+
+      let contadorEjecutado = false;
+      const contadorObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting && !contadorEjecutado) {
+            contadorEjecutado = true;
+            animateCounters();
+            contadorObserver.disconnect();
+          }
+        });
+      }, { threshold: 0.5 });
+
+      contadorObserver.observe(document.querySelector('#resultados'));
+    </script>
+  </body>
 </html>
