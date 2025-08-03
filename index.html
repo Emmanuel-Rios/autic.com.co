@@ -151,7 +151,7 @@
     </section>
 
     <script>
-       lucide.createIcons();
+      
       // IntersectionObserver para fade-in
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
@@ -179,7 +179,7 @@
               counter.innerText = count + inc;
               setTimeout(updateCount, 30);
             } else {
-              counter.innerText = (target >= 100 ? '+' : '') + target + (counter.dataset.count == 1000 ? 'h' : counter.dataset.count == 200 ? '%' : '');
+              counter.innerText = (target >= 5 ? '+' : '') + target + (counter.dataset.count == 500 ? 'h' : counter.dataset.count == 200 ? '%' : '');
             }
           };
           updateCount();
