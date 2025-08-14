@@ -1,203 +1,49 @@
 <!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Autic - Automatización Inteligente</title>
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <style>
-      .fade-in {
-        opacity: 0;
-        transform: translateY(20px);
-        transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-      }
-      .fade-in.visible {
-        opacity: 1;
-        transform: translateY(0);
-      }
-      
-    </style>
-  </head>
-  <body class="bg-white text-gray-800">
-    <!-- NAVBAR -->
-    <header class="bg-white shadow-md sticky top-0 z-50 fade-in">
-      <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
-        <div class="text-2xl font-bold">AUTIC</div>
-        <nav class="space-x-6 hidden md:flex">
-          <a href="#inicio" class="hover:text-blue-600">Inicio</a>
-          <a href="#servicios" class="hover:text-blue-600">Servicios</a>
-          <a href="#proyectos" class="hover:text-blue-600">Proyectos</a>
-          <a href="#resultados" class="hover:text-blue-600">Resultados</a>
-          <a href="#contacto" class="hover:text-blue-600">Contacto</a>
-        </nav>
-      </div>
-    </header>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Autic - Grid Background</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
 
-    <!-- HERO SECTION -->
-    <section id="inicio" class="bg-gradient-to-r from-blue-50 to-blue-100 py-24 fade-in">
-      <div class="max-w-7xl mx-auto px-4 text-center">
-        <h1 class="text-5xl md:text-6xl font-bold mb-6">Automatización Inteligente</h1>
-        <p class="text-lg md:text-xl text-gray-600 mb-8">Lleva tu negocio al siguiente nivel con soluciones automatizadas diseñadas para optimizar tus procesos.</p>
-        <a href="#contacto" class="bg-blue-600 text-white py-3 px-6 rounded-lg text-lg hover:bg-blue-700 transition">Contáctanos</a>
-      </div>
-    </section>
+<body class="grid-container">
 
-    <!-- CURVED SEPARATOR -->
-    <div class="relative">
-      <svg class="absolute -top-1 w-full" viewBox="0 0 1440 100" preserveAspectRatio="none">
-        <path fill="#f8fafc" d="M0,0 C480,100 960,0 1440,100 L1440,0 L0,0 Z"></path>
-      </svg>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-logo">
+      <img src="img/logo.png" alt="Autic Logo">
     </div>
+    <ul class="nav-links">
+      <li><a href="#">Inicio</a></li>
+      <li><a href="#">Servicios</a></li>
+      <li><a href="#">Proyectos</a></li>
+      <li><a href="#">Contacto</a></li>
+    </ul>
+    <a href="#" class="nav-button">Escríbenos</a>
 
-    <!-- SERVICIOS -->
-    <section id="servicios" class="bg-gray-100 py-20 fade-in">
-      <div class="max-w-7xl mx-auto px-4">
-        <h2 class="text-4xl font-bold text-center mb-12">Nuestros Servicios</h2>
-        <div class="grid md:grid-cols-3 gap-8">
-          <div class="bg-white p-6 rounded-xl shadow-md text-center transform transition duration-300 hover:scale-105">
-            <i class="ph ph-robot text-5xl text-blue-600"></i>
-            <h3 class="text-2xl font-semibold mt-4 mb-2">Bots Automatizados</h3>
-            <p class="text-gray-600">Desarrollamos bots personalizados para WhatsApp, Instagram, Telegram y más.</p>
-          </div>
-          <div class="bg-white p-6 rounded-xl shadow-md text-center transform transition duration-300 hover:scale-105">
-            <i class="ph ph-cpu text-5xl text-blue-600"></i>
-            <h3 class="text-2xl font-semibold mt-4 mb-2">Automatización de Procesos</h3>
-            <p class="text-gray-600">Optimizamos tareas repetitivas y mejoramos la eficiencia operativa.</p>
-          </div>
-          <div class="bg-white p-6 rounded-xl shadow-md text-center transform transition duration-300 hover:scale-105">
-            <i class="ph ph-chart-bar text-5xl text-blue-600"></i>
-            <h3 class="text-2xl font-semibold mt-4 mb-2">Análisis de Datos</h3>
-            <p class="text-gray-600">Transformamos datos en información útil para tomar mejores decisiones.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CURVED SEPARATOR -->
-    <div class="relative">
-      <svg class="absolute -top-1 w-full" viewBox="0 0 1440 100" preserveAspectRatio="none">
-        <path fill="#fff" d="M0,0 C480,100 960,0 1440,100 L1440,0 L0,0 Z"></path>
-      </svg>
+    <!-- Botón hamburguesa -->
+    <div class="hamburger" onclick="toggleMenu()">
+      ☰
     </div>
+  </nav>
 
-    <!-- RESULTADOS -->
-    <section id="resultados" class="bg-white py-20 fade-in">
-      <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
-        <div>
-          <h2 class="text-4xl font-bold mb-4">Resultados que generan impacto</h2>
-          <p class="text-gray-600 text-lg">Nuestros clientes han logrado ahorrar tiempo, mejorar su eficiencia y aumentar su rentabilidad gracias a nuestras soluciones.</p>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          <div class="bg-blue-50 p-6 rounded-xl shadow-md text-center">
-            <i class="ph ph-users text-4xl text-blue-600"></i>
-            <h3 class="text-3xl font-bold mt-2 count" data-count="30">0</h3>
-            <p class="text-gray-600">Clientes felices</p>
-          </div>
-          <div class="bg-blue-50 p-6 rounded-xl shadow-md text-center">
-            <i class="ph ph-clock text-4xl text-blue-600"></i>
-            <h3 class="text-3xl font-bold mt-2 count" data-count="500">0</h3>
-            <p class="text-gray-600">Horas ahorradas</p>
-          </div>
-          <div class="bg-blue-50 p-6 rounded-xl shadow-md text-center">
-            <i class="ph ph-trend-up text-4xl text-blue-600"></i>
-            <h3 class="text-3xl font-bold mt-2 count" data-count="200">0</h3>
-            <p class="text-gray-600">Productividad</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Beneficios -->
-  <section class="py-20 px-6 bg-gray-50 " id="beneficios">
-    <div class="max-w-5xl mx-auto text-center">
-      <h2 class="text-4xl font-bold mb-8">¿Por qué elegir Autic?</h2>
-      <div class="grid md:grid-cols-3 gap-8">
-        <div class="p-6 bg-white  rounded-2xl shadow" data-animate>
-          <i data-lucide="rocket" class="w-10 h-10 mx-auto text-blue-600"></i>
-          <h3 class="text-xl font-semibold mt-4">Agilidad</h3>
-          <p class="mt-2">Creamos automatizaciones rápidas, eficientes y fáciles de integrar.</p>
-        </div>
-        <div class="p-6 bg-white rounded-2xl shadow" data-animate>
-          <i data-lucide="shield-check" class="w-10 h-10 mx-auto text-blue-600"></i>
-          <h3 class="text-xl font-semibold mt-4">Seguridad</h3>
-          <p class="mt-2">Protegemos tus datos y garantizamos procesos seguros.</p>
-        </div>
-        <div class="p-6 bg-white  rounded-2xl shadow" data-animate>
-          <i data-lucide="settings" class="w-10 h-10 mx-auto text-blue-600"></i>
-          <h3 class="text-xl font-semibold mt-4">Personalización</h3>
-          <p class="mt-2">Soluciones hechas a tu medida según tus necesidades reales.</p>
-        </div>
-      </div>
+  <!-- Fondo Grid -->
+<div class="card">
+  <div class="loader">
+    <p>Automatiza tus </p>
+    <div class="words">
+      <span class="word">Procesos</span>
+      <span class="word">Tareas</span>
+      <span class="word">Ideas</span>
+      <span class="word">Metas</span>
+      <span class="word">Procesos</span>
     </div>
-  </section>
+  </div>
+</div>
 
-    <!-- CURVED SEPARATOR -->
-    <div class="relative">
-      <svg class="absolute -top-1 w-full" viewBox="0 0 1440 100" preserveAspectRatio="none">
-        <path fill="#f8fafc" d="M0,0 C480,100 960,0 1440,100 L1440,0 L0,0 Z"></path>
-      </svg>
-    </div>
 
-    <!-- CONTACTO -->
-    <section id="contacto" class="bg-gray-100 py-20 fade-in">
-      <div class="max-w-2xl mx-auto px-4 text-center">
-        <h2 class="text-4xl font-bold mb-6">¿Listo para automatizar?</h2>
-        <p class="text-lg text-gray-600 mb-8">Contáctanos y comencemos a transformar tu negocio con tecnología.</p>
-        <a href="mailto:contacto@autic.com" class="bg-blue-600 text-white py-3 px-6 rounded-lg text-lg hover:bg-blue-700 transition">Escríbenos</a>
-      </div>
-    </section>
-
-    <script>
-      
-      // IntersectionObserver para fade-in
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.1 });
-
-      document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-
-      // Contador animado
-      const counters = document.querySelectorAll('.count');
-      const speed = 50;
-
-      const animateCounters = () => {
-        counters.forEach(counter => {
-          const updateCount = () => {
-            const target = +counter.getAttribute('data-count');
-            const count = +counter.innerText;
-            const inc = Math.ceil(target / speed);
-
-            if (count < target) {
-              counter.innerText = count + inc;
-              setTimeout(updateCount, 30);
-            } else {
-              counter.innerText = (target >= 5 ? '+' : '') + target + (counter.dataset.count == 500 ? 'h' : counter.dataset.count == 200 ? '%' : '');
-            }
-          };
-          updateCount();
-        });
-      };
-
-      let contadorEjecutado = false;
-      const contadorObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting && !contadorEjecutado) {
-            contadorEjecutado = true;
-            animateCounters();
-            contadorObserver.disconnect();
-          }
-        });
-      }, { threshold: 0.5 });
-
-      contadorObserver.observe(document.querySelector('#resultados'));
-    </script>
-  </body>
+<script src="text_rotate.js"></script>
+</body>
 </html>
+
