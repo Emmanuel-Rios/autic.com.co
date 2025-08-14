@@ -7,10 +7,9 @@ body {
 }
 
 .nav-logo img {
-  height: 40px; /* Ajusta el tamaño del logo */
+  height: 40px;
   display: block;
 }
-
 
 /* ===== NAVBAR ===== */
 .navbar {
@@ -63,7 +62,7 @@ body {
 }
 
 .nav-button:hover {
-  background: #FFC93C;
+  background: #FFD84C;
 }
 
 /* Botón hamburguesa */
@@ -98,7 +97,7 @@ body {
   pointer-events: none;
 }
 
-/* Texto */
+/* Texto con brillo */
 p {
   color: #eaf1f1;
   margin-top: 10%;
@@ -132,7 +131,7 @@ p {
   }
 }
 
-
+/* Loader y texto animado */
 .loader {
   display: flex;
   align-items: center;
@@ -147,11 +146,10 @@ p {
   margin: 0;
 }
 
-
 .words {
   display: inline-block;
   overflow: hidden;
-  height: 4rem; /* Igual a p */
+  height: 4rem;
   margin-left: 10px;
   font-size: 4rem;
 }
@@ -176,17 +174,45 @@ p {
   100% { transform: translateY(-400%); }
 }
 
-
-
 /* ===== RESPONSIVE ===== */
+
+/* Tablets */
+@media (max-width: 1024px) {
+  .grid-container {
+    background-size: 30px 30px;
+  }
+}
+
+/* Móviles */
 @media (max-width: 768px) {
+  .grid-container {
+    background-size: 20px 20px;
+    padding-top: 80px;
+  }
+
+  .loader p {
+    font-size: 2rem;
+    text-align: center;
+  }
+
+  .words {
+    height: 2rem;
+    font-size: 2rem;
+    margin-left: 5px;
+  }
+
+  .words span {
+    height: 2rem;
+    line-height: 2rem;
+  }
+
   .nav-links {
     position: absolute;
     top: 60px;
     right: 0;
-    background: rgba(0, 0, 0, 0.9);
+    background: rgba(0, 0, 0, 0.95);
     flex-direction: column;
-    width: 200px;
+    width: 220px;
     padding: 20px;
     display: none;
     border-radius: 0 0 8px 8px;
@@ -201,14 +227,46 @@ p {
   }
 
   .nav-button {
-    display: none; /* Botón oculto en móvil, lo puedes poner dentro del menú si quieres */
-  }
-
-  h1 {
-    font-size: 2rem;
-  }
-
-  p {
-    font-size: 0.9rem;
+    display: block;
+    margin-top: 15px;
+    text-align: center;
   }
 }
+
+/* Teléfonos pequeños */
+@media (max-width: 480px) {
+  .grid-container {
+    background-size: 15px 15px;
+    padding-top: 50px;
+  }
+
+  .loader {
+    flex-direction: column; /* apilar texto y animación */
+    align-items: center;
+    text-align: center;
+    gap: 10px; /* espacio entre el título y la animación */
+    margin-top: 10%;
+  }
+
+  .loader p {
+    font-size: 2.9rem;
+    margin: 0;
+    margin-top: 20%;
+  }
+
+  .words {
+    font-size: 2.9rem;
+    height: 2.9rem;
+    margin-left: 0; /* quitar separación lateral */
+  }
+
+  .words span {
+    height: 2.9rem;
+    line-height: 2.90rem;
+  }
+}
+
+
+
+
+  
