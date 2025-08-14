@@ -133,10 +133,11 @@ p {
 
 /* Loader y texto animado */
 .loader {
-  display: flex;
+  flex-direction: column; /* apilar texto y animación */
   align-items: center;
-  justify-content: center;
-  margin-top: 10%;
+  text-align: center;
+  gap: 10px; /* espacio entre el título y la animación */
+  margin-top: 6%;
 }
 
 .loader p {
